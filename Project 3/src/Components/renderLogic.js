@@ -1,0 +1,104 @@
+// Corrected Pokémon names
+const correctedNames =
+{
+    29: "Nidoran ♀",
+    32: "Nidoran ♂",
+    83: "Farfetch'd",
+    122: "Mr. Mime",
+    250: "Ho-Oh",
+    386: "Deoxys",
+    413: "Wormadam",
+    439: "Mime Jr.",
+    474: "Porygon-Z",
+    487: "Giratina",
+    492: "Shaymin",
+    550: "Basculin",
+    555: "Darmanitan",
+    641: "Tornadus",
+    642: "Thundurus",
+    645: "Landorus",
+    647: "Keldeo",
+    648: "Meloetta",
+    669: "Flabébé",
+    678: "Meowstic",
+    681: "Aegislash",
+    710: "Pumpkaboo",
+    711: "Gourgeist",
+    718: "Zygarde",
+    741: "Oricorio",
+    745: "Lycanroc",
+    746: "Wishiwashi",
+    772: "Type: Null",
+    774: "Minior",
+    778: "Mimikyu",
+    782: "Jangmo-o",
+    783: "Hakamo-o",
+    784: "Kommo-o",
+    849: "Toxtricity",
+    865: "Sirfetch'd",
+    866: "Mr. Rime",
+    875: "Eiscue",
+    876: "Indeedee",
+    877: "Morpeko",
+    892: "Urshifu",
+    902: "Basculegion",
+    905: "Enamorus",
+    916: "Oinkologne",
+    925: "Maushold",
+    931: "Squawkabilly",
+    964: "Palafin",
+    978: "Tatsugiri",
+    982: "Dudunsparce",
+    1001: "Wo-Chien",
+    1002: "Chien-Pao",
+    1003: "Ting-Lu",
+    1004: "Chi-Yu"
+};
+
+// All Regions and Pokédex Ranges
+const regionRanges = 
+{
+    national: [1 , 1025],
+    kanto: [1 , 151],
+    johto: [152 , 251],
+    hoenn: [252 , 386],
+    sinnoh: [387 , 493],
+    unova: [494 , 649],
+    kalos: [650 , 721],
+    alola: [722 , 809],
+    galar_hisui: [810 , 905],
+    paldea: [906 , 1025]
+}
+
+// Format Pokémon Names
+export function formatName(pokemon)
+{
+    // If the Pokémon has a corrected name, use that name
+    if( pokemon.id && correctedNames[pokemon.id])
+        return correctedNames[pokemon.id];
+
+    // Else, format the name normally
+    return formatText(pokemon.name);
+}
+
+// Format Hyphenated Text
+export function formatText(text) 
+{
+    // Split every word by hyphen, capitalize every word, and join them by spaces
+    return text
+        .split('-')
+        .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+        .join(' ');
+}
+
+// Format Text for Searching
+export function normalizeText(text)
+{
+    return text
+        .toLowerCase()
+        .replace(/♀/g, "f")
+        .replace(/♂/g, "m")
+        .replace(/[\s\.\-\'']/g, "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+}

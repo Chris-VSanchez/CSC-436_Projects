@@ -1,5 +1,7 @@
 import useFetch from './Hooks/useFetch';
 
+import PokemonCard from './Components/PokemonCard';
+
 import './App.css'
 
 function App() 
@@ -16,11 +18,9 @@ function App()
 
   return (
     <>
-      
-      <h3>{pokemon.name}</h3>
-      <p>{pokemon.id}</p>
-      <img src = {pokemon.sprites.other["official-artwork"].front_default} alt = {pokemon.name} />
-
+      <div className = "pokedex-grid">
+        <PokemonCard key = {pokemon.id} id = {pokemon.id} pokemon = {pokemon}></PokemonCard>
+      </div>
     </>
   )
 }
