@@ -10,14 +10,14 @@ function PokemonCard( { pokemon } )
     .map(type => <span key = {type.type.name} className = {`type-badge ${type.type.name}`}>{formatText(type.type.name)}</span>)
 
   return(
-    <div className = "pokemon-card"> 
+    <article className = "pokemon-card"> 
 
       <img className = "pokemon-img" src = {sprite} alt = {name} loading = "lazy" />
       <div className = "pokemon-id">{pokemonId}</div>
       <p className = "pokemon-name">{name}</p>
       <div className = "pokemon-types">{types}</div>
       
-    </div>
+    </article>
   );
 }
 

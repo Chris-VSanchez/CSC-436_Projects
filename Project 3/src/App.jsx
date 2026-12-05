@@ -1,16 +1,13 @@
-import useFetch from './Hooks/useFetch';
-
+import { usePokeLoader } from './Hooks/useFetch';
 import PokemonCard from './Components/PokemonCard';
 
 import './App.css'
 
 function App() 
 {
-  const URL = `https://pokeapi.co/api/v2/pokemon/lucario`;
+  const { pokemon, loading, error } = usePokeLoader();
 
-  const { pokemon, loading, error } = useFetch(URL);
-
-  if( loading)
+  if( loading && pokemon.length === 0)
     return <p>Loading Pokemon...</p>
   
   if( error)
@@ -19,8 +16,11 @@ function App()
   return (
     <>
       <div className = "pokedex-grid">
-        <PokemonCard key = {pokemon.id} id = {pokemon.id} pokemon = {pokemon}></PokemonCard>
+        {pokemon.map(pokemon => 
+          <PokemonCard key = {pokemon.id} id = {pokemon.id} pokemon = {pokemon}></PokemonCard>)}
       </div>
+
+      {loading && <p>Loading more Pokemon...</p>}
     </>
   )
 }
