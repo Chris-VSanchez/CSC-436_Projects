@@ -13,16 +13,14 @@ function pokeFetch(pokeId)
       .then(res => 
       {
         if( !res.ok)
-          throw new Error("Pokémon #" + pokeId + " – HTTP: " + res.status);
+          throw new Error("Pokémon #" + pokeId + " - HTTP: " + res.status);
 
         return res.json();
       })
       .catch(error =>
       {
         // Delete any loading errors from the cache and retry later
-        if( !pokemon)
-          pokeCache.delete(pokeId);
-
+        pokeCache.delete(pokeId);
         throw error;
       });
 
@@ -89,7 +87,7 @@ export function usePokeLoader(limit = 1025, batchSize = 50)
 
       // Throw an error if no Pokemon's data was fetched
       if( pokemonLoaded.length === 0)
-          throw new Error(failedLoads[0] ?? "No Pokémon could be loaded");
+        throw new Error(failedLoads[0] ?? "No Pokémon could be loaded");
     }
 
     loadPokemon()

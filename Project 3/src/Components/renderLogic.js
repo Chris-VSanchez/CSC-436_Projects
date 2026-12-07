@@ -56,7 +56,7 @@ const correctedNames =
 };
 
 // All Regions and Pokédex Ranges
-const regionRanges = 
+export const regionRanges = 
 {
     national: [1 , 1025],
     kanto: [1 , 151],

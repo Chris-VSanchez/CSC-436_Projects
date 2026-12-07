@@ -1,10 +1,150 @@
+/* Searching and Filtering */
+.search-container
+{
+    display: flex;
+    flex-flow: row wrap;
+
+    justify-content: space-between;
+
+    padding: 0 150px
+}
+
+/* Search Bar */
+.search-group 
+{
+    display: flex;
+    
+    max-width: 340px;
+    width: 100%;
+
+    flex: 1;
+}
+
+.search-bar
+{
+    color: #ffffff;
+    background-color: #1a1a1a;
+
+    height: 30px;
+
+    max-width: 300px;
+    min-width: 75px;
+    width: 25%;
+
+    padding: 4px 8px;
+
+    border: 1px solid #ffffff;
+    border-right: none;
+    border-radius: 8px 0 0 8px;
+
+    font-size: 1rem;
+    font-weight: 400;
+
+    flex: 1;
+}
+
+.search-bar::placeholder
+{ color: #cccccc; }
+
+.search-error
+{
+    color: #ff2c2c;
+    background-color: #1a1a1a;
+
+    height: 30px;
+
+    max-width: 300px;
+    min-width: 75px;
+    width: 25%;
+
+    padding: 4px 8px;
+
+    border: 1px solid #ff2c2c;
+    border-right: none;
+    border-radius: 8px 0 0 8px;
+
+    font-size: 1rem;
+    font-weight: 400;
+
+    flex: 1;
+}
+
+input:focus, input:hover
+{
+    background-color: #0f0f0f;
+
+    outline: 1px solid #f5deb3;
+}
+
+.btn-clear
+{
+    color: #ffffff;
+    background-color: #ff2c2c;
+
+    height: 30px;
+    width: 40px;
+
+    padding: 4px 12px;
+
+    border: 1px solid #ffffff;
+    border-radius: 0 8px 8px 0;
+}
+
+.btn-clear:focus, .btn-clear:hover
+{
+    background-color: #d91e1e;
+
+    outline: 1px solid #f5deb3;
+}
+
+/* Dropdown Menu */
+.region-select
+{
+    color: #ffffff;
+    background-color: #1a1a1a;
+
+    display: block;
+
+    height: 30px;
+
+    max-width: 340px;
+    min-width: 75px;
+    width: 100%;
+    
+    padding: 4px 12px;
+
+    border: 1px solid #ffffff;
+    border-radius: 8px;
+
+    font-size: 1rem;
+    font-weight: 400;
+
+    text-align: center;
+    
+    flex: 1;
+
+    cursor: pointer;
+}
+
+.region-select:hover, .region-select:focus
+{
+    background-color: #0f0f0f;
+
+    outline: 1px solid #f5deb3;
+}
+
+.region-select option
+{
+    color: #ffffff;
+}
+
 /* Grid layout for Pokédex entries */
 .pokedex-grid 
 {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
 
-    justify-content: center;
+    justify-items: center;
 
     gap: 12px;
 
@@ -17,9 +157,11 @@
 /* Stlying for every Pokédex entry */
 .pokemon-card 
 {
-    background: white;
+    background: #ffffff;
     
     padding: 10px;
+
+    max-width: 360px;
     
     border: none;
     border-radius: 14px;
@@ -88,7 +230,7 @@
 /* Type information */
 .type-badge
 {
-    color: white;
+    color: #ffffff;
 
     width: 80px;
 
@@ -124,9 +266,32 @@
 /* Media Queries */
 @media (max-width: 992px)
 {
+    .search-container
+    {
+        padding: 0 15px;
+    }
+
     .pokedex-grid
     {
         padding: 15px;
         gap: 16px;
+    }
+}
+
+@media (max-width: 640px)
+{
+    .search-container
+    {
+        flex-flow: column nowrap;
+
+        align-items: center;
+
+        gap: 16px
+    }
+
+    .search-group, .region-select
+    {
+        max-width: 340px;
+        width: 100%;
     }
 }

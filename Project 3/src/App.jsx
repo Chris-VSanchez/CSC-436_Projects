@@ -1,12 +1,31 @@
+import { useState } from 'react';
 import { usePokeLoader } from './Hooks/useFetch';
+import { formatName, formatText, normalizeText, regionRanges } from './Components/renderLogic';
+
 import PokemonCard from './Components/PokemonCard';
 
 import './App.css'
 
 function App() 
 {
+  // Three States Pattern
   const { pokemon, loading, error } = usePokeLoader();
 
+  // Search by Query
+  const [query, setQuery] = useState("");
+  
+  // Filter by Region
+  const [region, setRegion] = useState("national");
+  const [first, last] = regionRanges[region];
+
+  // Resulting List
+  const filteredPokemon = pokemon.filter(pokemon =>
+    pokemon.id >= first &&
+    pokemon.id <= last &&
+    normalizeText(formatName(pokemon)).includes(normalizeText(query))
+  );
+
+  // Initial Loading and Error States
   if( loading && pokemon.length === 0)
     return <p>Loading Pokemon...</p>
   
@@ -15,11 +34,36 @@ function App()
 
   return (
     <>
-      <div className = "pokedex-grid">
-        {pokemon.map(pokemon => 
-          <PokemonCard key = {pokemon.id} id = {pokemon.id} pokemon = {pokemon}></PokemonCard>)}
+      {/* Searching and Filtering */}
+      <div className = "search-container">
+
+        {/* Searchbar */}
+        <div className = "search-group">
+          <input className = {query.trim() === "" || filteredPokemon.length ? "search-bar" : "search-error"}
+          type = "text" value = {query} onChange = {e => setQuery(e.target.value)} placeholder = "Enter Pokémon name"></input>
+        
+          <button className= "btn-clear" onClick = {() => setQuery("")}>✖</button>
+        </div>
+
+        {/* Region Filter */}
+        <select className = "region-select" value = {region} onChange = {e => setRegion(e.target.value)}>
+          
+          {Object.entries(regionRanges).map(([region, [start, end]]) =>
+            <option key = {region} value = {region}>
+              {region === "galar_hisui" ? "Galar / Hisui" : formatText(region)} Pokedex: {start} - {end}
+            </option>)}
+            
+        </select>
+
       </div>
 
+      {/* Pokemon Display */}
+      <div className = "pokedex-grid">
+        {filteredPokemon.map(pokemon => 
+          <PokemonCard key = {pokemon.id} id = {pokemon.id} pokemon = {pokemon}></PokemonCard>)}
+      </div>
+      
+      {/* Loading State */}
       {loading && <p>Loading more Pokemon...</p>}
     </>
   )
