@@ -1,16 +1,12 @@
-import { formatName, formatText } from "./renderLogic";
+import { formatPokeData } from "./renderLogic";
 
-function PokemonCard( { pokemon } )
+function PokemonCard( { pokemon, onClick } )
 {
   // Formatted Pokemon Data
-  const pokemonId = `#${pokemon.id.toString().padStart(4, "0")}`;
-  const name = formatName(pokemon);
-  const sprite = pokemon.sprites.other["official-artwork"].front_default;
-  const types = pokemon.types
-    .map(type => <span key = {type.type.name} className = {`type-badge ${type.type.name}`}>{formatText(type.type.name)}</span>)
-
+  const { pokemonId, name, sprite, types } = formatPokeData(pokemon);
+ 
   return(
-    <article className = "pokemon-card"> 
+    <article onClick = {onClick} className = "pokemon-card"> 
 
       <img className = "pokemon-img" src = {sprite} alt = {name} loading = "lazy" />
       <div className = "pokemon-id">{pokemonId}</div>

@@ -243,6 +243,10 @@ input:focus, input:hover
     text-align: center;
 }
 
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
 /* Pokémon types */
 .normal { background: #a8a77a; }
 .fire { background: #ee8130; }

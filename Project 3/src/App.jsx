@@ -3,6 +3,7 @@ import { usePokeLoader } from './Hooks/useFetch';
 import { formatName, formatText, normalizeText, regionRanges } from './Components/renderLogic';
 
 import PokemonCard from './Components/PokemonCard';
+import PokemonModal from './Components/PokemonModal';
 
 import './App.css'
 
@@ -25,6 +26,9 @@ function App()
     normalizeText(formatName(pokemon)).includes(normalizeText(query))
   );
 
+  // Modal State and Pokemon Selection
+  const [selectedPokemon, setSelectedPokemon] = useState(null);
+
   // Initial Loading and Error States
   if( loading && pokemon.length === 0)
     return <p>Loading Pokemon...</p>
@@ -32,7 +36,7 @@ function App()
   if( error)
     return <p>Error loading pokemon: {error}</p>
 
-  return (
+  return(
     <>
       {/* Searching and Filtering */}
       <div className = "search-container">
@@ -60,11 +64,15 @@ function App()
       {/* Pokemon Display */}
       <div className = "pokedex-grid">
         {filteredPokemon.map(pokemon => 
-          <PokemonCard key = {pokemon.id} id = {pokemon.id} pokemon = {pokemon}></PokemonCard>)}
+          <PokemonCard key = {pokemon.id} id = {pokemon.id} 
+          pokemon = {pokemon} onClick = {() => setSelectedPokemon(pokemon)}/>)}
       </div>
       
       {/* Loading State */}
       {loading && <p>Loading more Pokemon...</p>}
+
+      {/* Modal */}
+      <PokemonModal pokemon = {selectedPokemon} isOpen = {!!selectedPokemon} onClose = {() => setSelectedPokemon(null)}/>
     </>
   )
 }
