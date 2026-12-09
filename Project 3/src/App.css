@@ -243,8 +243,24 @@ input:focus, input:hover
     text-align: center;
 }
 
-dialog::backdrop {
-  background: rgba(0, 0, 0, 0.5);
+/* Pokemon Modal */
+.pokemon-modal
+{
+    border-radius: 12px;
+}
+
+dialog:modal
+{
+    overscroll-behavior: contain;
+}
+
+dialog::backdrop 
+{
+    background: rgba(0, 0, 0, 0.5);
+
+    overscroll-behavior: contain;
+    
+    overflow: hidden;
 }
 
 /* Pokémon types */

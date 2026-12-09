@@ -114,3 +114,34 @@ export function formatPokeData(pokemon)
     
     return { pokemonId, name, sprite, types };
 }
+
+export function formatModalData(info, pokemon, currentForm)
+{
+    // Pokémon Description
+    const description = info?.flavor_text_entries
+        .filter(l => l.language.name === "en")
+        .pop()
+        ?.flavor_text.replace(/[\n\f]/g, " ");
+
+    // Pokémon Category
+    const category = info?.genera
+        .find(l => l.language.name === "en")
+        ?.genus.replace(" Pokémon", "");
+
+    // Pokémon Height
+    const height = (currentForm.height / 10).toFixed(1);
+
+    // Pokémon Weight
+    const weight = (currentForm.weight / 10).toFixed(1);
+
+    // Pokémon Abilities
+    const abilities = currentForm.abilities
+        .map(a => formatText(a.ability.name))
+        .join(", ");
+
+    // Formatted Pokémon Data
+    const { pokemonId, name } = formatPokeData(pokemon);
+    const { sprite, types } = formatPokeData(currentForm);
+
+    return { pokemonId, name, sprite, types, description, category, height, weight, abilities};
+}

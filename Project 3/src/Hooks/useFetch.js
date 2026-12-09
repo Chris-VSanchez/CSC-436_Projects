@@ -1,7 +1,10 @@
 import { useState, useEffect } from "react";
 
-// Store all Pokémon data
+// Store all Pokemon data
 const pokeCache = new Map();
+
+// Store all Pokemon species data
+const infoCache = new Map();
 
 // Fetch, return, and cache the data for an individal Pokemon
 function pokeFetch(pokeId)
@@ -30,6 +33,34 @@ function pokeFetch(pokeId)
 
   // Return a Pokemon's data
   return pokeCache.get(pokeId);
+}
+
+// Fetch, return, and cache the species data for an individual Pokemon
+function infoFetch(pokeId)
+{
+  if( !infoCache.has(pokeId))
+  {
+    const request = fetch(`https://pokeapi.co/api/v2/pokemon-species/${pokeId}`)
+      .then(res =>
+      {
+        if( !res.ok)
+          throw new Error("Pokémon Species #" + pokeId + " - HTTP: " + res.status);
+
+        return res.json();
+      })
+      .catch(error =>
+      {
+        // Delete any loading errors from the cache and retry later
+        infoCache.delete(pokeId);
+        throw error;
+      });
+
+    // Add the Pokemon's species data to the cache
+    infoCache.set(pokeId, request);
+  }
+
+  // Return a Pokemon's species data
+  return infoCache.get(pokeId);
 }
 
 // Load the data for all Pokémon
@@ -101,9 +132,12 @@ export function usePokeLoader(limit = 1025, batchSize = 50)
   return { pokemon, loading, error };
 }
 
-export function useFetch(url)
+// Fetch or retrieve the extra information and forms for a Pokémon
+export function useInfoFetch(pokeId)
 {
-  const [pokemon, setPokemon] = useState(null);
+  // Three States Pattern
+  const [info, setInfo] = useState(null);
+  const [forms, setForms] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -111,24 +145,58 @@ export function useFetch(url)
   {
     let alive = true;
 
-    setLoading(true);
+    setInfo(null);
+    setForms([]);
     setError(null);
 
-    fetch(url)
-      .then(res =>
-      {
-        if( !res.ok)
-            throw new Error("HTTP: " + res.status);
+    // Do nothing while the modal is closed
+    if( !pokeId)
+    {
+      setLoading(false);
+      return;
+    }
 
-        return res.json();
-      })
-      .then(pokemon => alive && setPokemon(pokemon))
+    setLoading(true);
+
+    async function loadInfo()
+    {
+      // Get or fetch the extra information
+      const extraData = await infoFetch(pokeId);
+
+      // Get the form IDs
+      const formIds = extraData.varieties
+        .map(v => v.pokemon.url.match(/(\d+)\/?$/))
+        .filter(match => match)
+        .map(match => Number(match[1]));
+
+      // Get or fetch the data for every form, successful or not
+      const results = await Promise.allSettled(formIds.map(formId => pokeFetch(formId)));
+
+      if( !alive)
+        return;
+
+      const formsLoaded = [];
+
+      for( const result of results)
+      {
+        if( result.status === "fulfilled")
+          formsLoaded.push(result.value);
+
+        else
+          console.warn(result.reason.message);
+      }
+
+      setInfo(extraData);
+      setForms(formsLoaded);
+    }
+
+    loadInfo()
       .catch(error => alive && setError(error.message))
       .finally(() => alive && setLoading(false));
-    
-      return () => { alive = false };
 
-  }, [url]);
+    return () => { alive = false };
 
-  return { pokemon, loading, error };
+  }, [pokeId]);
+
+  return { info, forms, loading, error };
 }
