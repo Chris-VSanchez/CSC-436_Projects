@@ -50,7 +50,7 @@ function App()
         </div>
 
         {/* Region Filter */}
-        <select className = "region-select" value = {region} onChange = {e => setRegion(e.target.value)}>
+        <select className = "selector" value = {region} onChange = {e => setRegion(e.target.value)}>
           
           {Object.entries(regionRanges).map(([region, [start, end]]) =>
             <option key = {region} value = {region}>

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useInfoFetch } from "../Hooks/useFetch";
-import { formatModalData, formatName } from "./renderLogic";
+import { getModalData, formatName } from "./renderLogic";
 
 function PokemonModal( { pokemon, isOpen, onClose } )
 {
@@ -38,34 +38,26 @@ function PokemonModal( { pokemon, isOpen, onClose } )
   if( !pokemon)
     return null;
 
-  // Ignore info left over from the previously opened Pokémon for the one render before the hook resets
+  // Ignore info left over from the previously opened Pokemon
   const extraInfo = info?.id === pokemon.id ? info : null;
 
-  // Get the forms and filter out forms without artwork
-  let validForms = forms.filter(form => form.sprites.other["official-artwork"].front_default !== null);
-
-  // Special case for Pikachu
-  if( pokemon.id === 25)
-    validForms = validForms.filter(form => form.name === "pikachu" || form.name === "pikachu-gmax");
-
-  // Selected form (falls back to the base Pokémon, e.g. when a new Pokémon is opened)
-  const currentForm = validForms.find(form => form.id === formId) ?? pokemon;
-
-   // Formatted Pokémon information
+  // Formatted Pokemon information
   const { pokemonId, name, sprite, types, 
-    description, category, height, weight, abilities} = formatModalData(extraInfo, pokemon, currentForm);
+    description, category, height, weight, abilities, stats,
+    hasExtraInfo, validForms, currentForm } = getModalData(pokemon, info, forms, formId);
 
   return(
     <dialog ref = {modalRef} onClick = {handleBackdropClick} onClose = {onClose} className = "pokemon-modal">
-      
-      <img className = "pokemon-img" src = {sprite} alt = {name} loading = "lazy"/>
-
-      <div className = "pokemon-id">{pokemonId}</div>
-      <p className = "pokemon-name">{name}</p>
+    
+      {/* Pokemon Name and Id */}
+      <div className = "pokemon-header">
+        <p className = "pokemon-name">{name}</p>
+        <div className = "pokemon-id">{pokemonId}</div>
+      </div>
 
       {/* Form Dropdown */}
       {validForms.length > 1 &&
-        <select value = {currentForm.id} onChange = {e => setFormId(Number(e.target.value))}>
+        <select className = "selector" value = {currentForm.id} onChange = {e => setFormId(Number(e.target.value))}>
           
           {validForms.map(form =>
             <option key = {form.id} value = {form.id}>
@@ -75,22 +67,67 @@ function PokemonModal( { pokemon, isOpen, onClose } )
         </select>
       }
 
-      <div className = "pokemon-types">{types}</div>
+      <div className = "pokemon-information">
 
+        {/* Left Side */}
+        <div>
+
+          <img className = "pokemon-img" src = {sprite} alt = {name} loading = "lazy"/>
+
+          <p className = "category" style = { {color: "#000000"} }>Type</p>
+          <div className = "pokemon-types">{types}</div>
+
+        </div>
+
+        {/* Right Side */}
+        <div>
+
+          {hasExtraInfo && <p className = "pokemon-description">{description}</p>}
+
+          <div className = "info-table">
+
+            <p className = "information-category">Height 
+              <br /><span className = "category">{height} m</span>
+            </p>
+
+            <p className = "information-category">Weight 
+              <br /><span className = "category">{weight} kg</span>
+            </p>
+
+            {hasExtraInfo && 
+              <p className = "information-category">Category 
+                <br /><span className = "category">{category}</span>
+              </p>}
+
+            <p className = "information-category">Abilities 
+              <br /><span className = "category">{abilities}</span>
+            </p>
+
+          </div>
+
+          <div className = "pokemon-stats">
+
+            {stats.map(stat =>
+              <div className = "stat-row" key = {stat.name}>
+
+                <p>{stat.name}</p>
+                <p>{stat.value}</p>
+
+                <div className = "stat-bar">
+                  <div className = "stat-bar-fill" style = { { width: `${(stat.value / 255) * 100}%` } }/>
+                </div>
+
+              </div>)}
+
+          </div>
+
+        </div>
+
+      </div>
+      
       {/* Extra Information */}
       {loading && <p>Loading extra information...</p>}
       {error && <p>Error loading extra information: {error}</p>}
-
-      {extraInfo &&
-        <>
-          <p>Description: {description}</p>
-          <p>Category: {category}</p>
-        </>
-      }
-
-      <p>Height: {height} m</p>
-      <p>Weight: {weight} kg</p>
-      <p>Abilities: {abilities}</p>
 
     </dialog>
   )

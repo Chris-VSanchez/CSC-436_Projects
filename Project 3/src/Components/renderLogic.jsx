@@ -14,11 +14,14 @@ const correctedNames =
     492: "Shaymin",
     550: "Basculin",
     555: "Darmanitan",
+    592: "Frillish",
+    593: "Jellicent",
     641: "Tornadus",
     642: "Thundurus",
     645: "Landorus",
     647: "Keldeo",
     648: "Meloetta",
+    668: "Pyroar",
     669: "Flabébé",
     678: "Meowstic",
     681: "Aegislash",
@@ -70,6 +73,17 @@ export const regionRanges =
     paldea: [906 , 1025]
 }
 
+// Names of all Pokemon Stats
+const statNames = 
+{
+    hp: "HP",
+    attack: "Attack",
+    defense: "Defense",
+    "special-attack": "Sp. Attack",
+    "special-defense": "Sp. Defense",
+    speed: "Speed"
+};
+
 // Format Pokémon Names
 export function formatName(pokemon)
 {
@@ -115,6 +129,7 @@ export function formatPokeData(pokemon)
     return { pokemonId, name, sprite, types };
 }
 
+// Format the Pokemon's data for the Modal to display
 export function formatModalData(info, pokemon, currentForm)
 {
     // Pokémon Description
@@ -139,9 +154,43 @@ export function formatModalData(info, pokemon, currentForm)
         .map(a => formatText(a.ability.name))
         .join(", ");
 
+    // Pokémon Stats
+    const stats = currentForm.stats.map(stat => 
+    ({
+        name: statNames[stat.stat.name],
+        value: stat.base_stat
+    }));
+
     // Formatted Pokémon Data
     const { pokemonId, name } = formatPokeData(pokemon);
     const { sprite, types } = formatPokeData(currentForm);
 
-    return { pokemonId, name, sprite, types, description, category, height, weight, abilities};
+    return { pokemonId, name, sprite, types, description, category, height, weight, abilities, stats};
+}
+
+// Forms that can be picked in the modal's dropdown
+export function getValidForms(pokemon, forms)
+{
+    // Filter out forms without official artwork
+    const validForms = forms.filter(form => form.sprites.other["official-artwork"].front_default !== null);
+
+    // Special case for Pikachu: only keep the base form and Gigantamax
+    if( pokemon.id === 25)
+        return validForms.filter(form => form.name === "pikachu" || form.name === "pikachu-gmax");
+
+    return validForms;
+}
+
+export function getModalData(pokemon, info, forms, formId)
+{
+    // Ignore info left over from the previously opened Pokémon
+    const extraInfo = info?.id === pokemon.id ? info : null;
+
+    // Valid forms for the dropdown
+    const validForms = getValidForms(pokemon, forms);
+
+    // Selected Form
+    const currentForm = validForms.find(form => form.id === formId) ?? pokemon;
+
+    return { hasExtraInfo: extraInfo !== null, validForms, currentForm, ...formatModalData(extraInfo, pokemon, currentForm)};
 }
