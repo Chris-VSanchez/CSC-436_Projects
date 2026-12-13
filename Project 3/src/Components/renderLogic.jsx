@@ -123,10 +123,11 @@ export function formatPokeData(pokemon)
     const pokemonId = `#${pokemon.id.toString().padStart(4, "0")}`;
     const name = formatName(pokemon);
     const sprite = pokemon.sprites.other["official-artwork"].front_default;
+    const shiny = pokemon.sprites.other["official-artwork"].front_shiny;
     const types = pokemon.types
       .map(type => <span key = {type.type.name} className = {`type-badge ${type.type.name}`}>{formatText(type.type.name)}</span>)
     
-    return { pokemonId, name, sprite, types };
+    return { pokemonId, name, sprite, shiny, types };
 }
 
 // Format the Pokemon's data for the Modal to display
@@ -163,9 +164,9 @@ export function formatModalData(info, pokemon, currentForm)
 
     // Formatted Pokémon Data
     const { pokemonId, name } = formatPokeData(pokemon);
-    const { sprite, types } = formatPokeData(currentForm);
+    const { sprite, shiny, types } = formatPokeData(currentForm);
 
-    return { pokemonId, name, sprite, types, description, category, height, weight, abilities, stats};
+    return { pokemonId, name, sprite, shiny, types, description, category, height, weight, abilities, stats};
 }
 
 // Forms that can be picked in the modal's dropdown
@@ -193,4 +194,17 @@ export function getModalData(pokemon, info, forms, formId)
     const currentForm = validForms.find(form => form.id === formId) ?? pokemon;
 
     return { hasExtraInfo: extraInfo !== null, validForms, currentForm, ...formatModalData(extraInfo, pokemon, currentForm)};
+}
+
+// Adjacent Pokémon, wrapping around at either end of the list
+export function getAdjacentPokemon(allPokemon, pokemon)
+{
+    const index = allPokemon.findIndex(p => p.id === pokemon.id);
+
+    if( index === -1)
+        return { prevPokemon: undefined, nextPokemon: undefined };
+
+    const count = allPokemon.length;
+
+    return {prevPokemon: allPokemon[(index - 1 + count) % count], nextPokemon: allPokemon[(index + 1) % count]};
 }
