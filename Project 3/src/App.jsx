@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { usePokeLoader } from './Hooks/useFetch';
+import { usePokeLoader } from './Hooks/usePokemon';
 import { formatName, formatText, normalizeText, regionRanges } from './Components/renderLogic';
 
 import SkeletonCard from './Components/SkeletonCard';

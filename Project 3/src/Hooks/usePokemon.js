@@ -121,7 +121,7 @@ export function usePokeLoader(limit = 1025, batchSize = 50)
 
       // Throw an error if no Pokemon's data was fetched
       if( pokemonLoaded.length === 0)
-        throw new Error(failedLoads[0] ?? "No Pokémon could be loaded");
+        throw new Error(failedLoads[0]?.message ?? "No Pokémon could be loaded");
     }
 
     loadPokemon()
@@ -130,7 +130,7 @@ export function usePokeLoader(limit = 1025, batchSize = 50)
 
     return () => { alive = false };
 
-  }, [limit, batchSize]);
+  }, []);
 
   return { pokemon, failed, loading, error };
 }

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useInfoFetch } from "../Hooks/useFetch";
+import { useInfoFetch } from "../Hooks/usePokemon";
 import { getModalData, formatName, getAdjacentPokemon } from "./renderLogic";
 
 import shinyOff from "../Assets/shinyOff.svg";
