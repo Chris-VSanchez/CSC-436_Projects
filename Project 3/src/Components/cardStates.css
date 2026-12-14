@@ -1,0 +1,122 @@
+
+/* Card Styling */
+.skeleton-card
+{
+    width: 100%;
+    cursor: default;
+}
+
+.skeleton-card:hover
+{
+    transform: none;
+}
+
+.skeleton-img
+{
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+
+    aspect-ratio: 1 / 1;
+}
+
+.skeleton-id
+{
+    height: 0.9rem;
+    width: 30%;
+
+    margin-top: 8px;
+
+    border-radius: 6px;
+}
+
+.skeleton-name
+{
+    height: 1.3rem;
+    width: 60%;
+
+    margin: 8px 0;
+
+    border-radius: 6px;
+}
+
+.skeleton-badge
+{
+    height: 28px;
+    width: 80px;
+}
+
+/* Loading State */
+.skeleton-card.loading .skeleton-img,
+.skeleton-card.loading .skeleton-id,
+.skeleton-card.loading .skeleton-name,
+.skeleton-card.loading .skeleton-badge
+{
+    border-radius: 10px;
+
+    background-color: #d6d6d6;
+
+    animation: pulse-anim 1.5s ease-in-out infinite;
+}
+
+/* Error State */
+.skeleton-card.error
+{
+    background-color: #fff0f0;
+}
+
+.skeleton-card.error .skeleton-img,
+.skeleton-card.error .skeleton-id,
+.skeleton-card.error .skeleton-name,
+.skeleton-card.error .skeleton-badge
+{
+    border-radius: 10px;
+
+    background-color: #ffb3b3;
+}
+
+.skeleton-card.error .skeleton-img
+{
+    background-color: #ff8a8a;
+}
+
+.skeleton-message
+{
+    color: #8b0000;
+
+    padding: 0 12px;
+
+    font-size: 0.9rem;
+    font-weight: 700;
+
+    text-align: center;
+}
+
+/* Animations */
+@keyframes pulse-anim
+{
+    0%, 100%
+    { 
+        opacity: 1; 
+    }
+
+    50%
+    { 
+        opacity: 0.4; 
+    }
+}
+
+/* Media Queries */
+@media( prefers-reduced-motion: reduce)
+{
+    .skeleton-card.loading .skeleton-img,
+    .skeleton-card.loading .skeleton-id,
+    .skeleton-card.loading .skeleton-name,
+    .skeleton-card.loading .skeleton-badge
+    {
+        animation: none;
+    }
+}

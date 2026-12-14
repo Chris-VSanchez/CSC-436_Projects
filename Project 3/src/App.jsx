@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { usePokeLoader } from './Hooks/useFetch';
 import { formatName, formatText, normalizeText, regionRanges } from './Components/renderLogic';
 
+import SkeletonCard from './Components/SkeletonCard';
 import PokemonCard from './Components/PokemonCard';
 import PokemonModal from './Components/PokemonModal';
 
@@ -19,9 +20,6 @@ function App()
   const [region, setRegion] = useState("national");
   const [first, last] = regionRanges[region];
   
-  // Pokemon in the current region
-  const regionPokemon = pokemon.filter(pokemon => pokemon.id >= first && pokemon.id <= last);
-
   // Resulting List
   const filteredPokemon = pokemon.filter(pokemon =>
     pokemon.id >= first &&
@@ -76,7 +74,7 @@ function App()
 
       {/* Modal */}
       <PokemonModal pokemon = {selectedPokemon} isOpen = {!!selectedPokemon} onClose = {() => setSelectedPokemon(null)}
-        allPokemon = {regionPokemon} onSelect = {setSelectedPokemon} />
+        allPokemon = {filteredPokemon} onSelect = {setSelectedPokemon} />
     </>
   )
 }

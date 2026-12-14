@@ -6,7 +6,7 @@
 
     justify-content: space-between;
 
-    padding: 0 150px
+    padding: 0 100px
 }
 
 /* Search Bar */
@@ -151,7 +151,7 @@ input:focus, input:hover
     width: 100%;
     
     margin: auto;
-    padding: 20px 150px;
+    padding: 20px 100px;
 }
 
 /* Stlying for every Pokédex entry */
