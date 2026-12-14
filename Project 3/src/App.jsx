@@ -11,7 +11,7 @@ import './App.css'
 function App() 
 {
   // Three States Pattern
-  const { pokemon, loading, error } = usePokeLoader();
+  const { pokemon, failed, loading, error } = usePokeLoader();
 
   // Search by Query
   const [query, setQuery] = useState("");
@@ -27,18 +27,37 @@ function App()
     normalizeText(formatName(pokemon)).includes(normalizeText(query))
   );
 
+  // Highest Pokédex number attempted so far, successful or not
+  const loadedThrough = Math.max(0, ...pokemon.map(p => p.id), ...failed.map(f => f.id));
+
   // Modal State and Pokemon Selection
   const [selectedPokemon, setSelectedPokemon] = useState(null);
 
-  // Initial Loading and Error States
-  if( loading && pokemon.length === 0)
-    return <p>Loading Pokémon...</p>
-  
+  // Debugging: "off", "loading" or "error"
+  const [debugMode, setDebugMode] = useState("off");
+
+  // Show the loading section until loading passes the end of this region (or when debugging)
+  const showLoading = debugMode === "loading" || (loading && loadedThrough < last);
+
+  // Real failed loads, or 5 fake ones when debugging
+  const shownFailed = debugMode === "error"
+    ? Array.from({ length: 5 }, (_, i) => ({ id: i + 1 }))
+    : failed;
+
   if( error)
     return <p>Error loading Pokémon: {error}</p>
 
   return(
     <>
+      {/* Debug Dropdown */}
+      <div className = "debugger">
+        <select className = "selector" value = {debugMode} onChange = {e => setDebugMode(e.target.value)}>
+          <option value = "off">Debug: Off</option>
+          <option value = "loading">Debug: Loading State</option>
+          <option value = "error">Debug: Error State</option>
+        </select>
+      </div>
+
       {/* Searching and Filtering */}
       <div className = "search-container">
 
@@ -63,14 +82,27 @@ function App()
       </div>
 
       {/* Pokemon Display */}
-      <div className = "pokedex-grid">
-        {filteredPokemon.map(pokemon => 
-          <PokemonCard key = {pokemon.id} id = {pokemon.id} 
-          pokemon = {pokemon} onClick = {() => setSelectedPokemon(pokemon)}/>)}
-      </div>
+      {debugMode === "off" &&
+        <div className = "pokedex-grid">
+          {filteredPokemon.map(pokemon => 
+            <PokemonCard key = {pokemon.id} id = {pokemon.id} 
+            pokemon = {pokemon} onClick = {() => setSelectedPokemon(pokemon)}/>)}
+        </div>}
       
       {/* Loading State */}
-      {loading && <p>Loading more Pokémon...</p>}
+      {showLoading &&
+        <div className = "pokedex-grid">
+          {Array.from({ length: 50 }, (_, i) =>
+            <SkeletonCard key = {i} state = "loading"/>)}
+        </div>}
+
+      {/* Error State */}
+      {shownFailed.length > 0 &&
+        <div className = "pokedex-grid">
+          {shownFailed.map(f =>
+            <SkeletonCard key = {f.id} state = "error"
+            errorMessage = {`Error loading Pokémon #${f.id.toString().padStart(4, "0")}`}/>)}
+        </div>}
 
       {/* Modal */}
       <PokemonModal pokemon = {selectedPokemon} isOpen = {!!selectedPokemon} onClose = {() => setSelectedPokemon(null)}

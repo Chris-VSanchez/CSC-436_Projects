@@ -68,6 +68,7 @@ export function usePokeLoader(limit = 1025, batchSize = 50)
 {
   // Three States Pattern
   const [pokemon, setPokemon] = useState([]);
+  const [failed, setFailed] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -76,6 +77,7 @@ export function usePokeLoader(limit = 1025, batchSize = 50)
     let alive = true;
 
     setPokemon([]);
+    setFailed([]);
     setLoading(true);
     setError(null);
 
@@ -100,7 +102,7 @@ export function usePokeLoader(limit = 1025, batchSize = 50)
         if( !alive)
           return;
 
-        for( const result of results)
+        results.forEach((result, index) =>
         {
           if( result.status === "fulfilled")
             pokemonLoaded.push(result.value);
@@ -108,12 +110,13 @@ export function usePokeLoader(limit = 1025, batchSize = 50)
           else
           {
             console.warn(result.reason.message);
-            failedLoads.push(result.reason.message);
+            failedLoads.push({ id: start + index, message: result.reason.message });
           }
-        }
+        });
 
         // Show each batch as it arrives
         setPokemon([...pokemonLoaded]);
+        setFailed([...failedLoads]);
       }
 
       // Throw an error if no Pokemon's data was fetched
@@ -129,7 +132,7 @@ export function usePokeLoader(limit = 1025, batchSize = 50)
 
   }, [limit, batchSize]);
 
-  return { pokemon, loading, error };
+  return { pokemon, failed, loading, error };
 }
 
 // Fetch or retrieve the extra information and forms for a Pokémon

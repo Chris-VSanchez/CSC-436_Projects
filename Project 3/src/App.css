@@ -138,6 +138,17 @@ input:focus, input:hover
     color: #ffffff;
 }
 
+.debugger
+{   
+    display: flex;
+
+    justify-content: end;
+
+    margin-bottom: 5px;
+
+    padding: 0 100px;
+}
+
 /* Grid layout for Pokédex entries */
 .pokedex-grid 
 {
@@ -521,7 +532,7 @@ dialog::backdrop
 /* Media Queries */
 @media (max-width: 992px)
 {
-    .search-container
+    .search-container, .debugger
     {
         padding: 0 15px;
     }

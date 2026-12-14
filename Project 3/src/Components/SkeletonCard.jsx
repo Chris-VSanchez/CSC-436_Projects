@@ -1,3 +1,5 @@
+import "./cardStates.css";
+
 function SkeletonCard({ state, errorMessage })
 {
   return(
