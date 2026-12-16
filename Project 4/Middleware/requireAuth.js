@@ -1,4 +1,4 @@
-import { supabase } from "../Data/supabase"
+import { supabase } from "../Data/supabase.js"
 
 export async function requireAuth(req, res, next)
 {

@@ -1,5 +1,5 @@
 // Select whether to use sample data or Supabase data depending on if the keys are set in .env
-import { config } from "../Config/env";
+import { config } from "../Config/env.js";
 
 // Data
 import * as fromSample from "./sampleGames.js";

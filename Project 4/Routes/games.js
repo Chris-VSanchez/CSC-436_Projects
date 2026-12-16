@@ -5,7 +5,7 @@ import { requireAuth } from "../Middleware/requireAuth.js"
 import { checkId, validateGame } from "../Middleware/validate.js"
 
 // From /Services
-import { listGames, getGame, createGane, deleteGame } from "../Services/games.js"
+import { listGames, getGame, createGame, deleteGame } from "../Services/games.js"
 
 const router = Router();
 
@@ -29,7 +29,7 @@ router.get("/:id", checkId, async (req, res) =>
 // POST /api/games
 router.post("/", requireAuth, validateGame, async (req, res) => 
 {
-  res.status(201).json(await createGane(req.game));
+  res.status(201).json(await createGame(req.game));
 })
 
 // DELETE /api/games/{id}
