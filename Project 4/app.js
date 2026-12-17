@@ -33,7 +33,7 @@ app.get("/api/health", (req, res) =>
 {
   res.json({
     status: "O.K.", 
-    runningOn: req.app.locals.startedBy === "server.js" ? "Locally" :  "Vercel",
+    runningOn: req.app.locals.startedBy === "server.js" ? "Local Machine" :  "Vercel",
     database: config.useSupabase ? "Supabase" : "Sample Data (No Supabase keys found)",
     corsOrigins: config.corsOrigins,
     time: new Date().toISOString()

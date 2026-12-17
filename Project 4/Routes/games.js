@@ -27,20 +27,20 @@ router.get("/:id", checkId, async (req, res) =>
 });
 
 // POST /api/games
-router.post("/", requireAuth, validateGame, async (req, res) => 
+router.post("/", /*requireAuth,*/ validateGame, async (req, res) => 
 {
   res.status(201).json(await createGame(req.game));
 })
 
 // DELETE /api/games/{id}
-router.delete("/", checkId, async (req, res) =>
+router.delete("/:id", checkId, async (req, res) =>
 {
   const deleted = await deleteGame(req.gameId);
 
   if( !deleted)
     return res.status(404).json({ error: `No game with ID ${req.gameId}.` });
 
-  res.status(204).end
+  res.status(204).end();
 })
 
 export default router;
