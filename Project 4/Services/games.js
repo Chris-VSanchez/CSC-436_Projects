@@ -7,4 +7,4 @@ import * as fromSupabase from "./supabaseGames.js";
 
 const source = config.useSupabase ? fromSupabase : fromSample;
 
-export const { listGames, getGame, createGame, deleteGame } = source;
+export const { listGames, getGame, createGame, patchGame, deleteGame } = source;

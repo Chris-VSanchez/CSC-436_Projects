@@ -22,6 +22,33 @@ export async function createGame(game)
   return saved;
 }
 
+export async function patchGame(id, game)
+{
+  const selected = games.find((game) => game.id === id);
+
+  if( !selected)
+    return null;
+
+  const {name, genre, developer, playtime, tags} = game;
+
+  if( name !== undefined)
+    selected.name = name.trim();
+
+  if( genre !== undefined)
+    selected.genre = genre.trim();
+
+  if( developer !== undefined)
+    selected.developer = developer.trim();
+
+  if( playtime !== undefined)
+    selected.playtime = playtime;
+  
+  if( tags !== undefined)
+    selected.tags = tags.map((tag) => tag.trim()).filter(Boolean);
+
+  return selected;
+}
+
 export async function deleteGame(id)
 {
   const before = games.length;

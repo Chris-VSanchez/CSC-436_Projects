@@ -44,6 +44,39 @@ export async function createGame(game)
   return data;
 }
 
+export async function patchGame(id, game)
+{
+  const {name, genre, developer, playtime, tags} = game;
+  const changes = {};
+
+  if( name !== undefined)
+    changes.name = name.trim();
+
+  if( genre !== undefined)
+    changes.genre = genre.trim();
+
+  if( developer !== undefined)
+    changes.developer = developer.trim();
+
+  if( playtime !== undefined)
+    changes.playtime = playtime;
+  
+  if( tags !== undefined)
+    changes.tags = tags.map((tag) => tag.trim()).filter(Boolean);
+
+  const {data, error} = await supabase
+    .from("games")
+    .update(changes)
+    .eq("id", id)
+    .select(COLUMNS)
+    .maybeSingle();
+
+  if( error)
+    throw error;
+
+  return data;
+}
+
 export async function deleteGame(id)
 {
   const {data, error} = await supabase
